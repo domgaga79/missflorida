@@ -1,5 +1,8 @@
 # Miss Florida
 
+[![PHP - sintaxe](https://github.com/domgaga79/missflorida/actions/workflows/php-lint.yml/badge.svg)](https://github.com/domgaga79/missflorida/actions/workflows/php-lint.yml)
+
+
 Personalizações de comércio eletrônico desenvolvidas pela Bacuri Digital para OpenCart.
 
 **Endereço cadastrado:** https://missflorida.bacuridigital.com
@@ -26,3 +29,7 @@ Importação parcial das extensões selecionadas. Não contém a instalação co
 ## Portfólio
 
 [Catálogo Bacuri Digital](https://github.com/domgaga79/bacuri-sistemas) · [Perfil do desenvolvedor](https://github.com/domgaga79)
+
+## Validação automatizada
+
+O [workflow PHP lint](.github/workflows/php-lint.yml) verifica apenas a sintaxe PHP dos arquivos versionados com PHP 8.4. Não executa a aplicação, não acessa banco e não realiza deploy. Não comprova compatibilidade de runtime, instalação completa ou funcionamento das integrações.
