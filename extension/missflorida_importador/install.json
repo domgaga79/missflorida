@@ -1,0 +1,8 @@
+{
+  "name": "Miss Flórida — Importador de produtos CSV",
+  "version": "1.0.0",
+  "author": "Bacuri Digital",
+  "link": "https://missflorida.bacuridigital.com",
+  "description": "Importação CSV de produtos por SKU com prévia e lotes, OpenCart 4.1.0.4",
+  "code": "missflorida_importador"
+}

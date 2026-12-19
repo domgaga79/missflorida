@@ -1,0 +1,85 @@
+/* Miss Flórida Professional 1.0.8: controles nativos legíveis. */
+body.mf-store .btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #181713;
+  --bs-btn-border-color: #181713;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #42382a;
+  --bs-btn-hover-border-color: #42382a;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #42382a;
+  --bs-btn-active-border-color: #42382a;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #181713;
+  --bs-btn-disabled-border-color: #181713;
+  color: #fff !important;
+  background-color: #181713;
+  border-color: #181713;
+}
+body.mf-store .btn-primary:hover,
+body.mf-store .btn-primary:focus-visible,
+body.mf-store .btn-primary:active,
+body.mf-store .btn-primary.active {
+  color: #fff !important;
+  background-color: #42382a;
+  border-color: #42382a;
+}
+body.mf-store .btn-light,
+body.mf-store .btn-default {
+  --bs-btn-color: #24221d;
+  --bs-btn-bg: #f8f5ef;
+  --bs-btn-border-color: #e4ded3;
+  --bs-btn-hover-color: #24221d;
+  --bs-btn-hover-bg: #e4ded3;
+  --bs-btn-hover-border-color: #b19052;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #181713;
+  --bs-btn-active-border-color: #181713;
+  --bs-btn-disabled-color: #24221d;
+  --bs-btn-disabled-bg: #f8f5ef;
+  --bs-btn-disabled-border-color: #e4ded3;
+  color: #24221d !important;
+  background-color: #f8f5ef;
+  border-color: #e4ded3;
+}
+body.mf-store .btn-light:hover,
+body.mf-store .btn-default:hover {
+  color: #24221d !important;
+  background-color: #e4ded3;
+  border-color: #b19052;
+}
+body.mf-store .btn-light.active,
+body.mf-store .btn-light:active,
+body.mf-store .btn-default.active,
+body.mf-store .btn-default:active {
+  color: #fff !important;
+  background-color: #181713;
+  border-color: #181713;
+}
+body.mf-store .btn-primary > i,
+body.mf-store .btn-light > i,
+body.mf-store .btn-default > i {
+  color: inherit;
+}
+body.mf-store a.btn-danger,
+body.mf-store a.btn-success,
+body.mf-store a.btn-danger:hover,
+body.mf-store a.btn-success:hover {
+  color: #fff !important;
+}
+body.mf-store .list-group-item.active,
+body.mf-store .list-group-item.active:hover,
+body.mf-store .pagination .active .page-link,
+body.mf-store .pagination .active .page-link:hover {
+  color: #fff !important;
+}
+body.mf-store #product-compare .table {
+  --bs-table-color: #24221d;
+  --bs-table-bg: #fff;
+  --bs-table-border-color: #e4ded3;
+  color: #24221d;
+}
+body.mf-store #product-compare .table > thead > tr > td {
+  color: #24221d;
+  background-color: #f8f5ef;
+}

@@ -1,0 +1,9 @@
+/* Miss Flórida catálogo e vídeos 1.0.5. Complementa o layout 1.0.4. */
+.mf-store .mf-video-grid-dynamic{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:1120px;gap:26px}
+.mf-store .mf-video-grid-dynamic video{object-fit:contain}
+.mf-store .mf-product-consulta{font-size:12px;line-height:1.6;color:var(--mf-muted);margin:0 0 14px;min-height:31px}
+.mf-store .mf-consulta-link{white-space:normal;text-decoration:none}
+.mf-store .mf-product-consulta-detail{margin:22px 0;padding:22px;background:var(--mf-paper);border:1px solid var(--mf-line)}
+.mf-store .mf-product-consulta-detail p{font-size:14px;line-height:1.6;margin:0 0 16px}
+@media(max-width:767px){.mf-store .mf-video-grid-dynamic{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.mf-store .mf-product-consulta{font-size:11px;min-height:35px}}
+@media(max-width:420px){.mf-store .mf-video-grid-dynamic{grid-template-columns:1fr;max-width:320px}}

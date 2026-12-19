@@ -1,0 +1,21 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header"><div class="container-fluid">
+    <div class="float-end"><button type="submit" form="form-theme" class="btn btn-primary"><i class="fa-solid fa-save"></i> Salvar e aplicar</button> <a href="{{ back|e }}" class="btn btn-light">Voltar</a></div>
+    <h1>Miss Flórida Professional</h1>
+    <ol class="breadcrumb">{% for breadcrumb in breadcrumbs %}<li class="breadcrumb-item"><a href="{{ breadcrumb.href|e }}">{{ breadcrumb.text|e }}</a></li>{% endfor %}</ol>
+  </div></div>
+  <div class="container-fluid"><div class="card">
+    <div class="card-header"><i class="fa-solid fa-palette"></i> Tema para OpenCart 4.1.0.4</div>
+    <div class="card-body">
+      <p>O tema usa os produtos e categorias cadastrados na loja. Ao salvar com o tema ativo, ele é aplicado à loja selecionada.</p>
+      <form id="form-theme" action="{{ save|e }}" method="post" data-oc-toggle="ajax">
+        <div class="row mb-3"><label class="col-sm-3 col-form-label" for="input-status">Tema ativo</label><div class="col-sm-9"><select class="form-select" name="theme_missflorida_status" id="input-status"><option value="1"{% if theme_missflorida_status %} selected{% endif %}>Sim</option><option value="0"{% if not theme_missflorida_status %} selected{% endif %}>Não</option></select></div></div>
+        <div class="row mb-3"><label class="col-sm-3 col-form-label" for="input-public-url">URL pública</label><div class="col-sm-9"><input type="url" class="form-control" name="theme_missflorida_public_url" id="input-public-url" value="{{ theme_missflorida_public_url|e }}" required><div class="form-text">Configure também o domínio e o HTTPS nos arquivos config.php do OpenCart e na hospedagem.</div></div></div>
+        <div class="row mb-3"><label class="col-sm-3 col-form-label" for="input-whatsapp">WhatsApp de atendimento</label><div class="col-sm-9"><input class="form-control" name="theme_missflorida_whatsapp" id="input-whatsapp" value="{{ theme_missflorida_whatsapp|e }}" inputmode="numeric"><div class="form-text">Opcional. Apenas números, com código do país e DDD.</div></div></div>
+        <div class="row mb-3"><label class="col-sm-3 col-form-label" for="input-video">Vídeos da marca</label><div class="col-sm-9"><select class="form-select" name="theme_missflorida_video" id="input-video"><option value="1"{% if theme_missflorida_video %} selected{% endif %}>Exibir</option><option value="0"{% if not theme_missflorida_video %} selected{% endif %}>Ocultar</option></select><div class="form-text">Os vídeos são carregados quando o cliente inicia a reprodução.</div></div></div>
+        <div class="row mb-3"><label class="col-sm-3 col-form-label" for="input-modules">Módulos extras na página inicial</label><div class="col-sm-9"><select class="form-select" name="theme_missflorida_modules" id="input-modules"><option value="0"{% if not theme_missflorida_modules %} selected{% endif %}>Ocultar</option><option value="1"{% if theme_missflorida_modules %} selected{% endif %}>Exibir módulos do layout Home</option></select><div class="form-text">Ative após configurar seus banners e módulos no layout. A vitrine própria do tema funciona em ambos os modos.</div></div></div>
+      </form>
+    </div>
+  </div></div>
+</div>{{ footer }}

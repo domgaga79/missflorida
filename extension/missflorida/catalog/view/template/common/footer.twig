@@ -1,0 +1,8 @@
+</main>
+<footer class="mf-footer"><div class="mf-footer-grid mf-section-wrap"><div class="mf-footer-brand"><img src="{{ mf_assets|e }}image/brand.jpg" alt="Miss Flórida Professional" loading="lazy" width="1080" height="1080"><p>{% if lang|slice(0, 2) == 'en' %}Salon care at home.{% else %}Cuidados de salão em sua casa.{% endif %}</p><span>Amargosa · Bahia</span></div><div><h2>Informações</h2>{% for information in informations %}<a href="{{ information.href|e }}">{{ information.title|e }}</a>{% endfor %}<a href="{{ contact|e }}">Fale conosco</a></div><div><h2>Sua conta</h2><a href="{{ account|e }}">Minha conta</a><a href="{{ order|e }}">Meus pedidos</a><a href="{{ wishlist|e }}">Lista de desejos</a><a href="{{ return|e }}">Devoluções</a></div><div><h2>Miss Flórida</h2><a href="{{ mf_shop|e }}">Todos os produtos</a><a href="{{ mf_home|e }}#mf-brand-story">Conheça a marca</a>{% if mf_whatsapp %}<a href="{{ mf_whatsapp|e }}" target="_blank" rel="noopener">Atendimento no WhatsApp</a>{% endif %}</div></div><div class="mf-footer-bottom mf-section-wrap"><span>Miss Flórida Professional</span><span>Desenvolvido por <a href="https://bacuridigital.com" target="_blank" rel="noopener">Bacuri Digital</a> · OpenCart</span></div></footer>
+{% if mf_whatsapp %}<a class="mf-whatsapp" href="{{ mf_whatsapp|e }}" target="_blank" rel="noopener" aria-label="Falar com a Miss Flórida no WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>{% endif %}
+{{ cookie }}
+<script src="{{ bootstrap|e }}"></script>
+{% for script in scripts %}<script src="{{ script|e }}"></script>{% endfor %}
+<script src="{{ mf_assets|e }}javascript/missflorida.js?v=1.0.0"></script>
+</div></body></html>

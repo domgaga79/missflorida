@@ -1,0 +1,15 @@
+<button type="button" class="mf-icon mf-cart-toggle" aria-label="Abrir sacola: {{ text_items|e }}" aria-controls="mf-cart-panel" aria-expanded="false"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span>Sacola</span><small>{{ products|length }}</small></button>
+<button class="mf-cart-overlay" type="button" tabindex="-1" aria-label="Fechar sacola"></button>
+<section id="mf-cart-panel" class="mf-cart-panel" role="dialog" aria-modal="true" aria-label="Sua sacola" hidden>
+  <div class="mf-cart-heading"><h2>Sua sacola</h2><button class="mf-cart-close mf-icon" type="button" aria-label="Fechar sacola"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+  <div class="mf-cart-body">
+  {% if products %}
+    {% for product in products %}<article class="mf-cart-item">
+      {% if product.thumb %}<a href="{{ product.href|e }}"><img src="{{ product.thumb|e }}" alt="{{ product.name|e }}" width="80" height="80"></a>{% endif %}
+      <div><a href="{{ product.href|e }}">{{ product.name|e }}</a><small>Quantidade: {{ product.quantity|e }}</small>{% for option in product.option %}<small>{{ option.name|e }}: {{ option.value|e }}</small>{% endfor %}{% if product.subscription %}<small>{{ product.subscription|e }}</small>{% endif %}<strong>{{ product.total|e }}</strong></div>
+      <form action="{{ remove|e }}" method="post" data-oc-toggle="ajax" data-oc-load="{{ list|e }}" data-oc-target="#cart"><input type="hidden" name="key" value="{{ product.cart_id|e }}"><button type="submit" class="mf-icon" aria-label="Remover {{ product.name|e }}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></form>
+    </article>{% endfor %}
+  {% else %}<div class="mf-cart-empty"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><p>Sua sacola está esperando seus favoritos.</p><button type="button" class="mf-btn mf-cart-close">Continuar comprando</button></div>{% endif %}
+  </div>
+  {% if products %}<div class="mf-cart-bottom">{% for total in totals %}<div class="mf-cart-total"><span>{{ total.title|e }}</span><strong>{{ total.text|e }}</strong></div>{% endfor %}<a href="{{ checkout|e }}" class="mf-btn">Finalizar compra <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="{{ cart|e }}" class="mf-cart-review">Revisar sacola</a></div>{% endif %}
+</section>

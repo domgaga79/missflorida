@@ -1,0 +1,42 @@
+/* Miss Flórida Professional — contact and language menu, 1.0.9 */
+.mf-store .mf-contact-page{padding-top:28px;padding-bottom:64px}
+.mf-store .mf-contact-page .breadcrumb{background:none;border:0;padding:0;margin-bottom:32px;font-size:13px}
+.mf-contact-heading{max-width:720px;margin:0 0 34px}
+.mf-contact-eyebrow{display:block;font-size:11px;letter-spacing:.16em;font-weight:700;color:#806329;margin-bottom:16px}
+.mf-store .mf-contact-heading h1{font-size:clamp(30px,4vw,48px);line-height:1.15;margin:0 0 18px;color:#181713}
+.mf-contact-heading p{font-size:16px;line-height:1.8;color:#615a4f;margin:0}
+.mf-contact-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start;margin-bottom:32px}
+.mf-contact-info,.mf-contact-form-panel{border-radius:20px;padding:36px;min-width:0}
+.mf-contact-info{background:#181713;color:#f8f5ed;border:1px solid #312c22}
+.mf-contact-info .mf-contact-eyebrow{color:#d8bd82}
+.mf-store .mf-contact-info h2{color:#fff;font-size:30px;line-height:1.2;margin:0 0 22px}
+.mf-contact-info p,.mf-contact-info address{color:#e5ddcf;font-size:15px;line-height:1.8;margin:0 0 20px;overflow-wrap:anywhere}
+.mf-contact-info strong{color:#dfc995;font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+.mf-contact-info .mf-contact-store{font-weight:600;color:#fff}
+.mf-store .mf-contact-map{color:#e5cf9d;display:inline-block;margin-bottom:24px}
+.mf-store .mf-contact-whatsapp{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;padding:15px 16px;background:#dfc995;color:#181713;font-weight:700;text-decoration:none;line-height:1.4}
+.mf-store .mf-contact-whatsapp:hover{background:#f0dfb8}
+.mf-contact-form-panel{background:#fff;border:1px solid #e8e0d3;box-shadow:0 10px 36px rgba(24,23,19,.04)}
+.mf-store .mf-contact-form-panel legend{font-size:23px;font-weight:600;line-height:1.3;margin-bottom:26px;color:#181713;float:none}
+.mf-contact-field{margin-bottom:20px}
+.mf-contact-field .form-label{display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:#302a22}
+.mf-store .mf-contact-field .form-control{width:100%;border:1px solid #d8cfc0;border-radius:10px;padding:13px 15px;background:#fbfaf7;color:#24221d;min-height:48px;font-size:16px;box-sizing:border-box}
+.mf-store .mf-contact-field textarea.form-control{min-height:150px;resize:vertical}
+.mf-store .mf-contact-field .form-control:focus{outline:2px solid #806329;outline-offset:2px;box-shadow:none;background:#fff}
+.mf-contact-submit{display:flex;justify-content:flex-end;margin-top:24px}
+.mf-store .mf-contact-submit .btn-primary{background:#181713;color:#fff!important;border:1px solid #181713;border-radius:10px;padding:13px 28px;font-weight:600}
+.mf-store .mf-contact-submit .btn-primary:hover{background:#42382a}
+.mf-language{margin:0;flex:0 0 auto}
+.mf-store .mf-language-toggle{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #e8e0d3;border-radius:9px;padding:10px;font-size:11px;font-weight:700;color:#24221d;white-space:nowrap;cursor:pointer;min-height:42px}
+.mf-language img{object-fit:cover;vertical-align:middle;flex-shrink:0}
+.mf-language .dropdown-menu{min-width:210px;border:1px solid #e8e0d3;border-radius:10px;padding:7px;z-index:1060}
+.mf-store .mf-language .dropdown-item{display:flex;align-items:center;gap:10px;border-radius:6px;padding:10px;color:#24221d;white-space:normal;font-size:13px;cursor:pointer}
+.mf-store .mf-language .dropdown-item:hover{background:#f5f0e6}
+.mf-store .mf-language .dropdown-item.active{background:#181713;color:#fff}
+.mf-store .mf-language button:focus-visible,.mf-store .mf-contact-page a:focus-visible,.mf-store .mf-contact-page button:focus-visible{outline:2px solid #806329;outline-offset:3px}
+@media(max-width:991px){.mf-contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}.mf-contact-info,.mf-contact-form-panel{padding:26px}.mf-store .mf-language-toggle span{display:none}}
+@media(max-width:767px){.mf-store .mf-contact-page{padding-top:20px;padding-bottom:38px}.mf-contact-heading{margin-bottom:26px}.mf-contact-grid{grid-template-columns:minmax(0,1fr);gap:20px}.mf-contact-info,.mf-contact-form-panel{padding:24px;border-radius:16px}.mf-contact-submit .btn{width:100%}.mf-store .mf-header-actions{gap:6px}.mf-store .mf-language-toggle{padding:8px;gap:5px;min-height:38px}.mf-language .dropdown-menu{max-width:calc(100vw - 24px)}.mf-store .mf-nav-contact{display:block}}
+
+@media(max-width:767px){.mf-store .mf-header-inner{display:grid;grid-template-columns:44px minmax(76px,1fr) auto;gap:12px}.mf-store .mf-menu-toggle{grid-column:1;grid-row:1}.mf-store .mf-brand{grid-column:2;grid-row:1;margin:0;justify-self:center}.mf-store .mf-header-actions{grid-column:3;grid-row:1;margin:0}.mf-store .mf-header-search{grid-column:1/-1;grid-row:2;width:100%}}
+
+.mf-language-toggle span{text-transform:uppercase}

@@ -1,0 +1,15 @@
+{% if languages|length > 1 %}
+<form id="form-language" class="mf-language" action="{{ action|e }}" method="post" data-oc-toggle="ajax">
+  <div class="dropdown">
+    <button type="button" class="mf-language-toggle dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ text_language|e }}: {{ name|e }}">
+      <img src="{{ image|e }}" alt="" width="24" height="16"><span>{{ code|e }}</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      {% for language in languages %}
+      <li><button type="button" class="dropdown-item{% if language.code == code %} active{% endif %}" data-code="{{ language.code|e }}"{% if language.code == code %} aria-current="true"{% endif %}><img src="{{ language.image|e }}" alt="" width="24" height="16"> {{ language.name|e }}</button></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <input type="hidden" name="code" value=""><input type="hidden" name="redirect" value="{{ redirect|e }}">
+</form>
+{% endif %}

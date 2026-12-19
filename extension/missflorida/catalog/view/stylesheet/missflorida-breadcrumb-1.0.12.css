@@ -1,0 +1,50 @@
+/* Miss Florida breadcrumb 1.0.12 */
+.mf-store .breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  padding: 12px 16px;
+  margin: 0 0 24px;
+  list-style: none;
+  background: #faf8f4;
+  border: 1px solid #e7dfd2;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+.mf-store .breadcrumb > li.breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  float: none;
+  padding: 0;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  text-shadow: none;
+}
+.mf-store .breadcrumb > li.breadcrumb-item::after { display: none; content: none; }
+.mf-store .breadcrumb > li.breadcrumb-item + li.breadcrumb-item::before {
+  content: "/";
+  position: static;
+  display: inline-block;
+  float: none;
+  flex: 0 0 auto;
+  padding: 0 12px;
+  color: #a29278;
+  line-height: inherit;
+}
+.mf-store .breadcrumb > li.breadcrumb-item > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #5d5548;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.mf-store .breadcrumb > li.breadcrumb-item > a:hover { color: #181711; text-decoration: underline; }
+.mf-store .breadcrumb i { line-height: 1; }
+@media (max-width: 575px) {
+  .mf-store .breadcrumb { padding: 10px 12px; }
+  .mf-store .breadcrumb > li.breadcrumb-item + li.breadcrumb-item::before { padding: 0 8px; }
+}

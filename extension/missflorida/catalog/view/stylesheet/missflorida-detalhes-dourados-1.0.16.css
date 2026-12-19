@@ -1,0 +1,55 @@
+/* Miss Florida 1.0.16 — menu, categorias e contornos */
+.mf-store .mf-nav-inner { gap: 10px 16px; padding-top: 10px; padding-bottom: 10px; }
+.mf-store .mf-nav-inner > a,
+.mf-store .mf-nav-category {
+  background: #dfbd70;
+  color: #11100d;
+  border: 1px solid #dfbd70;
+  border-radius: 3px;
+}
+.mf-store .mf-nav-inner > a,
+.mf-store .mf-nav-category > a { padding: 10px 18px; color: #11100d; }
+.mf-store .mf-nav-category > a { padding-right: 8px; }
+.mf-store .mf-nav-category .mf-submenu-toggle { color: #11100d; }
+.mf-store .mf-nav-inner > a:hover,
+.mf-store .mf-nav-category:hover { background: #f0d596; border-color: #f0d596; }
+.mf-store .mf-nav-inner > a:focus-visible,
+.mf-store .mf-nav-category > a:focus-visible { outline: 2px solid #fff2ce; outline-offset: 3px; }
+.mf-store .mf-category-strip { background: #dfbd70; color: #11100d; border-color: #b99853; }
+.mf-store .mf-category-strip span,
+.mf-store .mf-category-strip a { color: #11100d; }
+.mf-store .mf-category-strip a { border-color: #806329; }
+.mf-store .mf-category-strip a:hover { color: #11100d; text-decoration: underline; }
+.mf-store .mf-product-card,
+.mf-store .mf-product-image,
+.mf-store .mf-hero-photo,
+.mf-store .mf-story-mark > img,
+.mf-store .mf-video-grid figure,
+.mf-store .mf-video-grid video,
+.mf-store .mf-cart-panel,
+.mf-store .card,
+.mf-store .mf-contact-info,
+.mf-store .mf-contact-form-panel {
+  outline: 1px solid #b99853;
+  outline-offset: -1px;
+}
+.mf-store .mf-product-image img,
+.mf-store #product-product .image img,
+.mf-store #product-product .image-additional img,
+.mf-store #product-product .thumbnail img {
+  box-shadow: inset 0 0 0 1px #b99853;
+  border: 1px solid #b99853;
+  box-sizing: border-box;
+}
+.mf-store .mf-search,
+.mf-store .form-control,
+.mf-store .form-select,
+.mf-store .mf-language-toggle,
+.mf-store .breadcrumb,
+.mf-store .mf-submenu { border-color: #b99853; }
+@media (max-width: 767px) {
+  .mf-store .mf-nav-inner > a { display: block; margin-bottom: 10px; }
+  .mf-store .mf-nav-category { margin-bottom: 10px; }
+  .mf-store .mf-nav-category > a { display: inline-block; }
+  .mf-store .mf-nav-category .mf-submenu { background: #181610; color: #f2eadb; margin: 0 8px 8px; }
+}

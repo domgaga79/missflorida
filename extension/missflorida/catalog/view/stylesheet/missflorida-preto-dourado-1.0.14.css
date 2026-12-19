@@ -1,0 +1,26 @@
+/* Miss Florida — primeiro bloco preto com dourado 1.0.14 */
+.mf-store .mf-hero {
+  background: #0c0c0b;
+  color: #f6f0e5;
+  border-bottom: 1px solid #80662e;
+  box-sizing: border-box;
+}
+.mf-store .mf-hero-copy {
+  background: radial-gradient(ellipse at top left, #302615 0, #15120e 42%, #0c0c0b 80%);
+}
+.mf-store .mf-hero h1 { color: #f6f0e5; }
+.mf-store .mf-hero h1 em { color: #dfbd70; }
+.mf-store .mf-hero .mf-eyebrow { color: #dfbd70; }
+.mf-store .mf-hero p { color: #ddd5c6; }
+.mf-store .mf-hero-note { color: #cfc0a1; }
+.mf-store .mf-hero .mf-mini-line { background: #dfbd70; }
+.mf-store .mf-hero .mf-btn {
+  background: #dfbd70;
+  border-color: #dfbd70;
+  color: #11100d !important;
+}
+.mf-store .mf-hero .mf-btn:hover { background: #f0d596; border-color: #f0d596; }
+.mf-store .mf-hero .mf-link { color: #ead29a; border-bottom-color: #b99853; }
+.mf-store .mf-hero .mf-link:hover { color: #fff2ce; }
+.mf-store .mf-hero a:focus-visible { outline: 2px solid #f0d596; outline-offset: 5px; }
+.mf-store .mf-hero-photo { background: #0c0c0b; }

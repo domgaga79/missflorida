@@ -1,0 +1,4 @@
+{{ header }}
+<section class="mf-section-wrap mf-vitrine" id="mf-catalogo"><div class="mf-section-title"><div><span class="mf-eyebrow">Miss Flórida Professional</span><h1 style="font:36px/1.2 Georgia,serif">Todos os produtos</h1><span>{{ total|e }} produtos</span></div><form><label class="visually-hidden" for="mf-sort">Ordenar produtos</label><select class="form-select" id="mf-sort" onchange="location.href=this.value">{% for sort in sorts %}<option value="{{ sort.href|e }}"{% if sort.selected %} selected{% endif %}>{{ sort.name|e }}</option>{% endfor %}</select></form></div>
+{% if products %}<div class="mf-products-grid">{% for product in products %}{{ product }}{% endfor %}</div><div class="mt-5">{{ pagination }}</div>{% else %}<div class="mf-catalog-empty"><h2>Nosso catálogo está chegando.</h2><p>Em breve, os produtos Miss Flórida estarão por aqui.</p></div>{% endif %}
+</section>{{ footer }}

@@ -1,0 +1,8 @@
+<nav id="mf-menu" class="mf-nav" aria-label="Categorias"><div class="mf-nav-inner">
+<a href="{{ mf_shop|e }}">Todos os produtos</a>
+{% for category in categories %}
+<div class="mf-nav-category"><a href="{{ category.href|e }}">{{ category.name|e }}</a>{% if category.children %}<button class="mf-submenu-toggle" type="button" aria-label="Ver subcategorias de {{ category.name|e }}" aria-expanded="false"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="mf-submenu">{% for child in category.children %}<a href="{{ child.href|e }}">{{ child.name|e }}</a>{% endfor %}</div>{% endif %}</div>
+{% endfor %}
+<a href="{{ mf_home|e }}#mf-brand-story">A marca</a>
+<a class="mf-nav-contact" href="{{ mf_contact_url|e }}">{{ mf_contact_label|e }}</a>
+</div></nav>

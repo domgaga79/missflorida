@@ -1,0 +1,103 @@
+{{ header }}
+<div id="information-contact" class="container mf-contact-page">
+  <nav aria-label="Breadcrumb"><ul class="breadcrumb">{% for breadcrumb in breadcrumbs %}<li class="breadcrumb-item"><a href="{{ breadcrumb.href|e }}">{{ breadcrumb.text }}</a></li>{% endfor %}</ul></nav>
+  <div class="row">{{ column_left }}<div id="content" class="col">{{ content_top }}
+  <div class="mf-contact-heading"><span class="mf-contact-eyebrow">MISS FLÓRIDA PROFESSIONAL</span><h1>{{ mf_contact_label|e }}</h1><p>{{ mf_contact_intro|e }}</p></div>
+  <div class="mf-contact-grid">
+    <aside class="mf-contact-info" aria-label="{{ text_location|e }}">
+      <span class="mf-contact-eyebrow">Amargosa · Bahia</span><h2>{{ mf_contact_message|e }}</h2>
+      <p class="mf-contact-store">{{ store|e }}</p>
+      {% if mf_contact_address %}<address>{{ mf_contact_address|e|nl2br }}</address>{% endif %}
+      {% if mf_contact_telephone %}<div class="mf-contact-detail"><strong>{{ text_telephone|e }}</strong><p>{{ mf_contact_telephone|e }}</p></div>{% endif %}
+      {% if mf_contact_open %}<div class="mf-contact-detail"><strong>{{ text_open|e }}</strong><p>{{ mf_contact_open|e|nl2br }}</p></div>{% endif %}
+      {% if mf_contact_comment %}<p>{{ mf_contact_comment|e|nl2br }}</p>{% endif %}
+      {% if geocode %}<a class="mf-contact-map" href="https://maps.google.com/maps?q={{ geocode|url_encode }}&amp;hl={{ geocode_hl|e }}&amp;t=m&amp;z=15" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ button_map|e }}</a>{% endif %}
+      {% if mf_contact_whatsapp %}<a class="mf-contact-whatsapp" href="{{ mf_contact_whatsapp|e }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> {{ mf_contact_whatsapp_label|e }}</a>{% endif %}
+    </aside>
+    <section class="mf-contact-form-panel" aria-label="{{ text_contact|e }}">
+      <form id="form-contact" action="{{ send|e }}" method="post" data-oc-toggle="ajax">
+        <fieldset>
+          <legend>{{ text_contact|e }}</legend>
+          <div class="mf-contact-field required">
+            <label for="input-name" class="form-label">{{ entry_name|e }}</label>
+            <div class="mf-contact-input">
+              <input type="text" autocomplete="name" maxlength="32" name="name" value="{{ name|e }}" id="input-name" class="form-control"/>
+              <div id="error-name" class="invalid-feedback"></div>
+            </div>
+          </div>
+          <div class="mf-contact-field required">
+            <label for="input-email" class="form-label">{{ entry_email|e }}</label>
+            <div class="mf-contact-input">
+              <input type="email" autocomplete="email" name="email" value="{{ email|e }}" id="input-email" class="form-control"/>
+              <div id="error-email" class="invalid-feedback"></div>
+            </div>
+          </div>
+          <div class="mf-contact-field required">
+            <label for="input-enquiry" class="form-label">{{ entry_enquiry|e }}</label>
+            <div class="mf-contact-input">
+              <textarea name="enquiry" rows="6" maxlength="3000" id="input-enquiry" class="form-control"></textarea>
+              <div id="error-enquiry" class="invalid-feedback"></div>
+            </div>
+          </div>
+          {{ captcha }}
+        </fieldset>
+        <div class="mf-contact-submit">
+          <button type="submit" class="btn btn-primary">{{ button_submit|e }}</button>
+        </div>
+      </form>
+    </section>
+  </div>
+      {% if locations %}
+        <h3>{{ text_store }}</h3>
+        <div id="accordion" class="accordion mb-3">
+
+          {% for location in locations %}
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button type="button" class="accordion-button" data-bs-toggle="collapse" data-bs-target="#collapse-location-{{ location.location_id }}">{{ location.name|e }}</button>
+              </h2>
+
+              <div id="collapse-location-{{ location.location_id }}" class="accordion-collapse collapse" data-bs-parent="#accordion">
+
+                <div class="accordion-body">
+                  <div class="row">
+                    {% if location.image %}
+                      <div class="col-sm-3"><img src="{{ location.image|e }}" alt="{{ location.name|e }}" title="{{ location.name|e }}" class="img-thumbnail"/></div>
+                    {% endif %}
+                    <div class="col-sm-3"><strong>{{ location.name|e }}</strong>
+                      <br/>
+                      <address>
+                        {{ location.address }}
+                      </address>
+                      {% if location.geocode %}
+                        <a href="https://maps.google.com/maps?q={{ location.geocode|url_encode }}&hl={{ geocode_hl|e }}&t=m&z=15" target="_blank" class="btn btn-outline-secondary"><i class="fa-solid fa-location-dot"></i> {{ button_map|e }}</a>
+                      {% endif %}
+                    </div>
+                    <div class="col-sm-3"><strong>{{ text_telephone }}</strong>
+                      <br/>
+                      {{ location.telephone|e }}
+                      <br/>
+                      <br/>
+                    </div>
+                    <div class="col-sm-3">
+                      {% if location.open %}
+                        <strong>{{ text_open }}</strong>
+                        <br/>
+                        {{ location.open }}
+                        <br/>
+                      {% endif %}
+                      {% if location.comment %}
+                        {{ location.comment }}
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+  {{ content_bottom }}</div>{{ column_right }}</div>
+</div>
+{{ footer }}

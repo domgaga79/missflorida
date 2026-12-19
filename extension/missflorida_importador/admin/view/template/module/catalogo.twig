@@ -1,0 +1,43 @@
+{{ header }}{{ column_left }}
+<div id="content"><div class="page-header"><div class="container-fluid"><div class="float-end"><a href="{{ template|e }}" class="btn btn-light"><i class="fa-solid fa-download"></i> Baixar modelo CSV</a> <a href="{{ back|e }}" class="btn btn-light">Voltar</a></div><h1>Importar produtos Miss Flórida</h1></div></div>
+<div class="container-fluid"><div class="card"><div class="card-header">Catálogo CSV · OpenCart 4.1 · Loja padrão</div><div class="card-body">
+<p>Confira a prévia antes de importar. Use um SKU único por produto. O importador cria categorias e marcas quando necessário.</p>
+<form id="mf-import-form" enctype="multipart/form-data">
+<div class="row mb-3"><label for="mf-csv" class="col-sm-3 col-form-label">Arquivo CSV</label><div class="col-sm-9"><input type="file" class="form-control" id="mf-csv" name="csv" accept=".csv,text/csv" required><div class="form-text">UTF-8, até 5 MB e 1.000 produtos. Campos obrigatórios: sku, nome, preco e estoque.</div></div></div>
+<div class="row mb-3"><label for="mf-language" class="col-sm-3 col-form-label">Idioma do catálogo</label><div class="col-sm-9"><select class="form-select" id="mf-language" name="language_id">{% for language in languages %}<option value="{{ language.language_id|e }}"{% if language.language_id == language_id %} selected{% endif %}>{{ language.name|e }}</option>{% endfor %}</select></div></div>
+<div class="row mb-3"><div class="col-sm-9 offset-sm-3"><label><input type="checkbox" name="update" value="1"> Atualizar produtos existentes pelo SKU</label><div class="form-text">Campos opcionais vazios preservam os dados existentes. Produtos novos ficam desativados quando ativo está vazio. Produtos com variantes não são importados por este módulo.</div></div></div>
+<button id="mf-preview-button" type="submit" class="btn btn-primary">Validar e ver prévia</button>
+</form>
+<div id="mf-import-message" class="mt-3" role="status" aria-live="polite"></div>
+<div id="mf-preview" class="mt-4" hidden><h2 class="h5">Prévia dos primeiros 50 produtos</h2><div class="table-responsive"><table class="table table-bordered"><thead><tr><th>Registro</th><th>SKU</th><th>Nome</th><th>Preço</th><th>Estoque</th><th>Ação</th><th>Ativo</th></tr></thead><tbody id="mf-preview-rows"></tbody></table></div><button type="button" class="btn btn-success" id="mf-commit" disabled>Importar os produtos validados</button></div>
+<div id="mf-errors" class="mt-3" hidden><h2 class="h5">Registros com erro</h2><div class="table-responsive"><table class="table"><thead><tr><th>Registro</th><th>SKU</th><th>Motivo</th></tr></thead><tbody id="mf-error-rows"></tbody></table></div></div>
+<details class="mt-4"><summary>Como preencher o arquivo</summary><p class="mt-3">Preços aceitam 59,90 ou 59.90, na moeda base da loja. Categorias: Tratamento&gt;Hidratação|Kits. Imagens: catalog/missflorida/produtos/foto.jpg, já enviada à pasta image/ do servidor. Separe imagens adicionais com |. Pesos em kg; medidas em cm. Ativo: 1 para publicar, 0 para ocultar. Descrições são texto simples. Leia o guia incluído no pacote antes de atualizar um catálogo existente.</p></details>
+</div></div></div></div>
+<script>
+(function($){
+  'use strict';
+  var job='',running=false;
+  var previewUrl={{ preview|json_encode|raw }},commitUrl={{ commit|json_encode|raw }};
+  function message(text,type){$('#mf-import-message').empty().append($('<div>').addClass('alert alert-'+(type||'info')).text(text));}
+  function errors(rows){$('#mf-error-rows').empty();$('#mf-errors').prop('hidden',!rows.length);rows.forEach(function(r){var tr=$('<tr>');[r.linha,r.sku,r.erro].forEach(function(v){tr.append($('<td>').text(v));});$('#mf-error-rows').append(tr);});}
+  $('#mf-import-form').on('change',function(){if(!running){job='';$('#mf-commit').prop('disabled',true);$('#mf-preview').prop('hidden',true);}});
+  $('#mf-import-form').on('submit',function(e){
+    e.preventDefault();if(running)return;job='';$('#mf-commit').prop('disabled',true);$('#mf-preview-button').prop('disabled',true);message('Validando o catálogo…');
+    $.ajax({url:previewUrl,type:'POST',data:new FormData(this),processData:false,contentType:false,dataType:'json'}).done(function(d){
+      if(d.error){message(d.error,'danger');return;}
+      errors(d.errors||[]);$('#mf-preview-rows').empty();(d.rows||[]).forEach(function(r){var tr=$('<tr>');[r.linha,r.sku,r.nome,r.preco,r.estoque,r.acao,r.ativo].forEach(function(v){tr.append($('<td>').text(v));});$('#mf-preview-rows').append(tr);});
+      $('#mf-preview').prop('hidden',false);job=d.token||'';$('#mf-commit').prop('disabled',!job);
+      message(job?d.total+' produtos validados. Confira a prévia e clique em importar.':'Corrija os erros e envie o CSV novamente. Nenhum produto foi gravado.',job?'success':'warning');
+    }).fail(function(){message('Falha de conexão. Confira o upload e tente novamente.','danger');}).always(function(){$('#mf-preview-button').prop('disabled',false);});
+  });
+  function batch(){
+    $.ajax({url:commitUrl,type:'POST',data:{job:job},dataType:'json',timeout:60000}).done(function(d){
+      if(d.error){running=false;$('#mf-commit').prop('disabled',false);$('#mf-import-form :input').prop('disabled',false);message(d.error,'danger');return;}
+      if(d.busy){message('Outro lote está sendo gravado. Aguardando…');setTimeout(batch,1200);return;}
+      message(d.cursor+' / '+d.total+' processados. Criados: '+d.created+'. Atualizados: '+d.updated+'. Erros: '+d.failed+'.',d.failed?'warning':'success');errors(d.errors||[]);
+      if(!d.done){setTimeout(batch,100);return;}running=false;job='';$('#mf-preview-button').prop('disabled',false);$('#mf-import-form :input').prop('disabled',false);$('#mf-commit').prop('disabled',true);
+    }).fail(function(){running=false;$('#mf-commit').prop('disabled',false);$('#mf-import-form :input').prop('disabled',false);message('Conexão interrompida. Clique em importar novamente para retomar o lote validado.','warning');});
+  }
+  $('#mf-commit').on('click',function(){if(!job||running)return;running=true;$('#mf-import-form :input').prop('disabled',true);$(this).prop('disabled',true);batch();});
+})(jQuery);
+</script>{{ footer }}
