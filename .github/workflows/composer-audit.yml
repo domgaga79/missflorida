@@ -1,0 +1,43 @@
+name: Composer - auditoria de dependências
+
+on:
+  push:
+    paths:
+      - '**/composer.json'
+      - '**/composer.lock'
+      - '.github/workflows/composer-audit.yml'
+  pull_request:
+    paths:
+      - '**/composer.json'
+      - '**/composer.lock'
+      - '.github/workflows/composer-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        directory:
+          - 'deployment/opencart'
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+      - name: Validar manifesto e lock
+        run: composer --no-plugins --no-scripts validate --no-check-publish --no-interaction
+      - name: Auditar dependências bloqueadas (incluindo desenvolvimento)
+        run: composer --no-plugins --no-scripts audit --locked --no-interaction
